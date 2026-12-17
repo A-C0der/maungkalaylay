@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ffdce8">
+<title>Happy birthday ♡</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Noto+Serif+Myanmar:wght@400;500;600&display=swap');
+:root{--pink:#ffdce8;--pink2:#fff0f5;--hot:#d94f82;--deep:#8e3158;--text:#673c50}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--text);font-family:'DM Sans','Noto Serif Myanmar',sans-serif;background:#ffdce8}
+button,input{font:inherit}button{cursor:pointer}
+#login{min-height:100svh;display:grid;place-items:center;padding:24px;background:radial-gradient(circle at 20% 20%,#fff7fa 0,transparent 35%),radial-gradient(circle at 85% 80%,#f7a9c5 0,transparent 35%),linear-gradient(135deg,#ffdce8,#f9b8d0)}
+.login-card{width:min(420px,100%);padding:42px 30px;background:#fff9fcdf;border:1px solid #fff;border-radius:28px;text-align:center;box-shadow:0 25px 80px #a83c6530;backdrop-filter:blur(12px)}
+.lock-heart{font-size:48px;color:var(--hot);animation:heartbeat 1.5s infinite}.login-card h1{font-family:'Noto Serif Myanmar',serif;font-size:26px;font-weight:500;color:var(--deep);margin:12px 0}.login-card p{font-size:14px;line-height:1.8;color:#96677c}.password-wrap{display:flex;gap:8px;margin-top:24px}.password-wrap input{min-width:0;flex:1;border:1px solid #efb6ca;border-radius:14px;padding:14px;background:white;outline:none;color:var(--deep)}.password-wrap input:focus{border-color:var(--hot);box-shadow:0 0 0 3px #f8d0df}.pink-btn{border:0;border-radius:14px;background:linear-gradient(135deg,#e96d9b,#c74779);color:white;padding:14px 20px;box-shadow:0 8px 20px #d94f8233}.error{min-height:22px;color:#c03965;font-size:13px;margin:12px 0 0}
+#surprise{display:none;min-height:100vh;overflow:hidden;background:linear-gradient(180deg,#ffe4ed,#ffd2e2 55%,#fff0f5)}
+.topbar{max-width:1000px;margin:auto;padding:25px 20px 8px;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.14em;color:#a04c70}.music-btn{border:1px solid #e9a6bf;background:#fff8fb;color:var(--deep);border-radius:30px;padding:10px 15px;font-size:12px}
+.main-card{width:min(780px,calc(100% - 28px));margin:18px auto 55px;padding:clamp(22px,5vw,48px);background:#fff9fc;border:1px solid #fff;border-radius:26px;box-shadow:0 20px 70px #a83c6520;text-align:center;position:relative}
+.main-card:before,.main-card:after{content:'✿';position:absolute;color:#ee9ab8;font-size:28px;opacity:.7}.main-card:before{top:12px;left:17px}.main-card:after{bottom:12px;right:17px}
+.photo-pair{display:flex;justify-content:center;align-items:center;gap:clamp(18px,8vw,75px);margin:4px auto 26px}.rotating-photo{width:clamp(112px,25vw,190px);aspect-ratio:1/1.18;padding:8px 8px 25px;background:#fff;box-shadow:0 8px 25px #9b45621c;border:1px solid #f8e4eb;position:relative;transform:rotate(-5deg);animation:sway 5s ease-in-out infinite}.rotating-photo:nth-child(2){transform:rotate(5deg);animation-delay:-2.5s}.rotating-photo img{width:100%;height:100%;object-fit:cover;background:linear-gradient(145deg,#ffd3e2,#fff0f5)}.photo-caption{position:absolute;bottom:5px;left:0;right:0;font-family:'Noto Serif Myanmar',serif;font-size:10px;color:#b45a7d}
+.hello{font-size:12px;letter-spacing:.3em;color:#c45c83;margin:8px 0 12px}.birthday-title{font-family:'Noto Serif Myanmar',serif;font-size:clamp(27px,5vw,43px);font-weight:500;line-height:1.5;color:#a53d68;margin:0 0 10px}.wish{max-width:610px;margin:12px auto 23px;padding:24px 20px;border:1px solid #f2bfd1;border-radius:22px;background:linear-gradient(135deg,#fff1f6,#fff9fb);font-family:'Noto Serif Myanmar',serif;font-size:clamp(15px,2.3vw,18px);line-height:2.15;color:#79445d}.wish .highlight{color:#ce4f81;font-size:1.12em}.date{font-size:12px;letter-spacing:.2em;color:#b45b7d;margin:14px 0 22px}
+
+.gallery-title{font-family:'Noto Serif Myanmar',serif;color:#a3456c;font-size:19px;margin:26px 0 12px}.marquee-window{overflow:hidden;padding:12px 0 20px;position:relative}.marquee-window:before,.marquee-window:after{content:"";position:absolute;z-index:2;top:0;bottom:0;width:8%;pointer-events:none}.marquee-window:before{left:0;background:linear-gradient(90deg,#fff9fc,transparent)}.marquee-window:after{right:0;background:linear-gradient(270deg,#fff9fc,transparent)}.track{display:flex;width:max-content;gap:15px;animation:marquee 32s linear infinite}.marquee-window:hover .track{animation-play-state:paused}.memory{width:clamp(115px,23vw,170px);height:clamp(145px,29vw,210px);flex:none;padding:6px 6px 23px;background:#fff;box-shadow:0 5px 18px #9d46621c;transform:rotate(-2deg);position:relative}.memory:nth-child(even){transform:rotate(2deg) translateY(9px)}.memory img{width:100%;height:100%;object-fit:cover;background:linear-gradient(145deg,#ffd7e5,#fff1f6)}.memory span{position:absolute;bottom:4px;left:0;right:0;font-size:10px;color:#a85b79;font-family:'Noto Serif Myanmar',serif}
+.end-note{font-family:'Noto Serif Myanmar',serif;color:#a4476d;margin:28px auto 5px;font-size:17px;line-height:1.9}.end-heart{font-size:28px;color:#e36b99}
+@keyframes marquee{to{transform:translateX(-50%)}}@keyframes sway{0%,100%{translate:0 0;rotate:-2deg}50%{translate:0 -8px;rotate:2deg}}@keyframes heartbeat{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+@media(max-width:480px){.password-wrap{flex-direction:column}.main-card{padding:28px 15px}.topbar{font-size:10px}.wish{padding:19px 13px}.photo-pair{gap:17px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
+</style>
+</head>
+<body>
+<div id="login">
+ <div class="login-card">
+  <div class="lock-heart">♡</div>
+  <h1>မောင့်ကလေးကလေးအတွက်</h1>
+  <p>မောင့်ကလေးလေးအတွက် surprise လေးရှိတယ်။<br>ဝင်ကြည့်ဖို့ password လေးထည့်ပေးနော်။</p>
+  <form id="loginForm" class="password-wrap">
+   <input id="password" type="password" placeholder="Enter the secret password" autocomplete="off" aria-label="Secret password">
+   <button class="pink-btn" type="submit">Open ♡</button>
+  </form>
+  <div class="error" id="error" aria-live="polite"></div>
+ </div>
+</div>
+
+<div id="surprise">
+ <div class="topbar"><span>♡ A LITTLE SURPRISE FOR YOU ♡</span><button class="music-btn" id="musicBtn">♫ Music on</button></div>
+ <main class="main-card">
+  <div class="photo-pair">
+   <div class="rotating-photo"><img id="topPhoto1" src="images/m1.jpg" alt="Our memory one"><div class="photo-caption">my favourite memory ♡</div></div>
+   <div class="rotating-photo"><img id="topPhoto2" src="images/m2.jpg" alt="Our memory two"><div class="photo-caption">my favourite person ♡</div></div>
+  </div>
+  <div class="hello">HAPPY BIRTHDAY, MY LOVE</div>
+  <h1 class="birthday-title">မွေးနေ့မှာ ပျော်ရွှင်ပါစေ<br>မောင့်ရဲ့ အချစ်ဆုံး ကလေးလေးရေ ♡</h1>
+  <div class="date">18 · 12 · 1995 &nbsp; ✧ &nbsp; WITH LOVE, ALWAYS</div>
+  <div class="wish">
+   ဒီနေ့မှာစ၍ မောင်ဆိုးသမျှသည်းခံရှာတဲ့<br>
+   <span class="highlight">ကောင်မလေးရေ ကျေးဇူးပါ။</span><br>
+   မောင့်ဘဝထဲကို ရောက်လာပေးလို့၊<br>
+   မောင့်ရဲ့ ပျော်ရွှင်မှုလေး ဖြစ်ပေးလို့ ကျေးဇူးတင်ပါတယ်။<br><br>
+   နောက်နှစ်တွေလည်း မောင့်နားမှာ အမြဲနေပေးပါနော်။<br>
+   မရဲ့ အပြုံးလေးတွေ မပျောက်စေနဲ့၊<br>
+   မ လိုချင်တဲ့ အိပ်မက်တိုင်းလည်း ပြည့်ဝပါစေ။ ပြည့်ဝအောင်လဲ ကြိုးစားနိုင်တဲ့အားအင်တွေရရှိပါစေ။<br><br>
+   <span class="highlight">မောင် ရဲ့  ဝါးဝါးလေးကို ချစ်တယ်။</span><br>
+   ဒီနေ့ထက် နောက်နေ့တိုင်း ပိုချစ်သွားမယ်နော်။ ♡
+  </div>
+  <div class="gallery-title">မောင်တို့ရဲ့ အမှတ်တရလေးတွေ ♡</div>
+  <div class="marquee-window"><div class="track" id="track"></div></div>
+  <div class="end-note">အမြဲတမ်း မ ဘေးမှာရှိနေမယ်နော်<br><span class="end-heart">♥ ♥ ♥</span></div>
+ </main>
+</div>
+<script>
+const PASSWORD='MaungKaLayLay';
+let audioCtx=null, musicTimer=null, musicPlaying=false, noteIndex=0, photoUrls=[];
+const notes=[523.25,523.25,587.33,523.25,698.46,659.25,523.25,523.25,587.33,523.25,783.99,698.46,523.25,523.25,1046.5,880,698.46,659.25,587.33,932.33,932.33,880,698.46,783.99,698.46];
+function playNote(){
+ if(!musicPlaying||!audioCtx)return;
+ const now=audioCtx.currentTime,osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+ osc.type='sine';osc.frequency.value=notes[noteIndex++%notes.length];
+ gain.gain.setValueAtTime(.0001,now);gain.gain.exponentialRampToValueAtTime(.12,now+.025);gain.gain.exponentialRampToValueAtTime(.0001,now+.48);
+ osc.connect(gain);gain.connect(audioCtx.destination);osc.start(now);osc.stop(now+.5);
+ musicTimer=setTimeout(playNote,370);
+}
+async function startMusic(){
+ const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;
+ if(!audioCtx)audioCtx=new AC();if(audioCtx.state==='suspended')await audioCtx.resume();
+ if(musicPlaying)return;musicPlaying=true;document.getElementById('musicBtn').textContent='♫ Music on · Pause';playNote();
+}
+function stopMusic(){musicPlaying=false;clearTimeout(musicTimer);document.getElementById('musicBtn').textContent='♫ Music off · Play'}
+document.getElementById('musicBtn').addEventListener('click',()=>musicPlaying?stopMusic():startMusic());
+document.getElementById('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();const value=document.getElementById('password').value;
+ if(value!==PASSWORD){document.getElementById('error').textContent='Password လေး မှားနေတယ်နော်။ ပြန်စမ်းကြည့်ပါ ♡';return;}
+ document.getElementById('login').style.display='none';document.getElementById('surprise').style.display='block';
+ window.scrollTo(0,0);await startMusic();
+});
+// Add your photos here. Keep them in an "images" folder beside birthday.html.
+const memoryPhotos = [
+  "images/m3.jpg",
+  "images/m4.jpg",
+  "images/m5.jpg",
+  "images/m6.jpg",
+  "images/m7.jpg",
+  "images/m8.jpg"
+];
+const defaultCaptions = ["အမှတ်တရလေး", "မရဲ့အပြုံး", "အတူရှိတဲ့နေ့", "ချစ်ရတဲ့အချိန်", "ပျော်ရွှင်စရာလေး", "တို့နှစ်ယောက် ♡"];
+function makeCard(src, i) {
+  const card = document.createElement("div");
+  card.className = "memory";
+  const img = document.createElement("img");
+  img.src = src; img.alt = "Memory photo " + (i + 1);
+  const caption = document.createElement("span");
+  caption.textContent = defaultCaptions[i % defaultCaptions.length];
+  card.append(img, caption);
+  return card;
+}
+function setGallery() {
+  const track = document.getElementById("track");
+  track.innerHTML = "";
+  [...memoryPhotos, ...memoryPhotos].forEach((src, i) => track.append(makeCard(src, i % memoryPhotos.length)));
+}
+setGallery();
+</script>
+</body></html>
